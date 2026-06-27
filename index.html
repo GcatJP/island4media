@@ -107,23 +107,19 @@
       }
 
       /* ============ PHONE — LANDSCAPE (default) ============ */
-      body.landscape-mode .btn-videos {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        top: 5%;
-        height: 15%;
-        font-size: 1.4vw;
-        padding: 0 2%;
-      }
-      body.landscape-mode .btn-games {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        top: 22%;
-        height: 15%;
-        font-size: 1.3vw;
-        padding: 0 2%;
+      @media (orientation: landscape) and (min-width: 768px) {
+        body.landscape-mode .btn-videos {
+          width: 90%;
+          top: 5%;
+          height: 13%;
+          font-size: 1.6vw;
+        }
+        body.landscape-mode .btn-games {
+          width: 90%;
+          top: 22%;
+          height: 13%;
+          font-size: 1.5vw;
+        }
       }
 
       /* ============ TABLET — PORTRAIT ============
