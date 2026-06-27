@@ -87,7 +87,7 @@
       }
 
       /* ============ PHONE — PORTRAIT (default) ============ */
-      body.portrait-mode .btn-videos {
+      body.phone-device.portrait-mode .btn-videos {
         left: 50%;
         transform: translateX(-50%);
         width: 90%;
@@ -96,7 +96,7 @@
         font-size: 5.8vw;
         padding: 0 4%;
       }
-      body.portrait-mode .btn-games {
+      body.phone-device.portrait-mode .btn-games {
         left: 50%;
         transform: translateX(-50%);
         width: 90%;
@@ -106,8 +106,8 @@
         padding: 0 4%;
       }
 
-      /* ============ PHONE — LANDSCAPE (default, no media query) ============ */
-      body.landscape-mode .btn-videos {
+      /* ============ PHONE — LANDSCAPE ============ */
+      body.phone-device.landscape-mode .btn-videos {
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
@@ -116,7 +116,7 @@
         font-size: 1vw;
         padding: 0 2%;
       }
-      body.landscape-mode .btn-games {
+      body.phone-device.landscape-mode .btn-games {
         left: 50%;
         transform: translateX(-50%);
         width: 100%;
@@ -126,45 +126,44 @@
         padding: 0 2%;
       }
 
-      /* ============ TABLET — PORTRAIT ============
-     Triggers when the device's narrow side is >= 768px wide
-     (catches iPad mini/Air/Pro in portrait). Tune freely. */
-      @media (min-width: 768px) {
-        body.portrait-mode .btn-videos {
-          width: 90%;
-          bottom: 70%;
-          height: 23%;
-          font-size: 4.2vw;
-        }
-        body.portrait-mode .btn-games {
-          width: 90%;
-          bottom: 44%;
-          height: 23%;
-          font-size: 4.1vw;
-        }
+      /* ============ TABLET — PORTRAIT ============ */
+      body.tablet-device.portrait-mode .btn-videos {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        bottom: 70%;
+        height: 23%;
+        font-size: 4.2vw;
+        padding: 0 4%;
+      }
+      body.tablet-device.portrait-mode .btn-games {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        bottom: 44%;
+        height: 23%;
+        font-size: 4.1vw;
+        padding: 0 4%;
       }
 
-      /* ============ TABLET — LANDSCAPE ============
-     Triggers based on width (not height) since Safari's
-     address bar/toolbar can shrink innerHeight on iPad,
-     causing min-height checks to fail unexpectedly. */
-      @media (orientation: landscape) and (min-width: 768px) {
-        body.landscape-mode .btn-videos {
-          left: 50%;
-          transform: translateX(-50%);
-          width: 90%;
-          top: 5%;
-          height: 13%;
-          font-size: 2.8vw;
-        }
-        body.landscape-mode .btn-games {
-          left: 50%;
-          transform: translateX(-50%);
-          width: 90%;
-          top: 22%;
-          height: 13%;
-          font-size: 2.8vw;
-        }
+      /* ============ TABLET — LANDSCAPE ============ */
+      body.tablet-device.landscape-mode .btn-videos {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        top: 5%;
+        height: 13%;
+        font-size: 2.8vw;
+        padding: 0 2%;
+      }
+      body.tablet-device.landscape-mode .btn-games {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        top: 22%;
+        height: 13%;
+        font-size: 2.8vw;
+        padding: 0 2%;
       }
     </style>
   </head>
@@ -193,6 +192,16 @@
       (function () {
         var img = document.getElementById("bgImage");
         var body = document.body;
+
+        // Determine phone vs tablet ONCE, using the shorter physical
+        // screen edge — this stays constant across rotation, unlike
+        // window.innerWidth/innerHeight which swap with orientation.
+        var shortEdge = Math.min(window.screen.width, window.screen.height);
+        if (shortEdge >= 768) {
+          body.classList.add("tablet-device");
+        } else {
+          body.classList.add("phone-device");
+        }
 
         function updateLayout() {
           var isPortrait = window.innerHeight >= window.innerWidth;
