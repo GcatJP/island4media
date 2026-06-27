@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Adventure Island 1</title>
+
+    <!-- Inter font (Latin). Japanese glyphs fall back automatically to the device's
+     native CJK font (Hiragino Sans on iOS/Mac, Noto Sans CJK on Android, etc.) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        background: #87cefa;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN",
+          sans-serif;
+      }
+
+      #container {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #87cefa;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+
+      /* Wrapper shrinks to the exact rendered size of the image so the
+     button % positions always line up with the same spot on the image,
+     no matter the screen size. */
+      #imageWrap {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        max-height: 100%;
+      }
+
+      #bgImage {
+        display: block;
+        max-width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
+        width: auto;
+        height: auto;
+      }
+
+      .urlBtn {
+        position: absolute;
+        background-color: #003366; /* dark blue */
+        color: #ffffff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 14px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        touch-action: manipulation;
+        line-height: 1.25;
+        border: 2px solid #ff0000; /* red border */
+      }
+
+      /* ============ PORTRAIT layout ============
+     Both buttons stacked, full-ish width, in the white space
+     near the bottom of portrait.png. Edit freely. */
+      /* ============ PORTRAIT layout ============
+     Buttons stacked on top of each other in the white space
+     near the bottom of portrait.png. Edit freely. */
+      body.portrait-mode .btn-videos {
+        left: 5%;
+        width: 90%;
+        bottom: 19%;
+        height: 10%;
+        font-size: 4.1vw;
+        padding: 0 4%;
+      }
+      body.portrait-mode .btn-games {
+        left: 5%;
+        width: 90%;
+        bottom: 5%;
+        height: 10%;
+        font-size: 4vw;
+        padding: 0 4%;
+      }
+
+      /* ============ LANDSCAPE layout ============
+     Buttons stacked on top of each other in the white space
+     of landscape.png. Edit freely. */
+      body.landscape-mode .btn-videos {
+        left: 33%;
+        width: 65%;
+        top: 15%;
+        height: 13%;
+        font-size: 2vw;
+        padding: 0 2%;
+      }
+      body.landscape-mode .btn-games {
+        left: 33%;
+        width: 65%;
+        bottom: 57%;
+        height: 13%;
+        font-size: 1.9vw;
+        padding: 0 2%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <div id="imageWrap">
+        <img id="bgImage" src="" alt="Adventure Island 1" />
+
+        <a
+          class="urlBtn btn-videos"
+          href="https://1videos.adventureislandesl.com"
+        >
+          Adventure Island 1 動画はこちらをクリック下さい🐠
+        </a>
+
+        <a
+          class="urlBtn btn-games"
+          href="https://1games.adventureislandesl.com"
+        >
+          Adventure Island 1 ゲームはこちらをクリック下さい🐠
+        </a>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var img = document.getElementById("bgImage");
+        var body = document.body;
+
+        function updateLayout() {
+          var isPortrait = window.innerHeight >= window.innerWidth;
+          if (isPortrait) {
+            if (img.getAttribute("src") !== "portrait.png")
+              img.src = "portrait.png";
+            body.classList.add("portrait-mode");
+            body.classList.remove("landscape-mode");
+          } else {
+            if (img.getAttribute("src") !== "landscape.png")
+              img.src = "landscape.png";
+            body.classList.add("landscape-mode");
+            body.classList.remove("portrait-mode");
+          }
+        }
+
+        updateLayout();
+        window.addEventListener("resize", updateLayout);
+        window.addEventListener("orientationchange", updateLayout);
+      })();
+    </script>
+  </body>
+</html>
