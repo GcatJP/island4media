@@ -69,7 +69,7 @@
         height: auto;
       }
 
-      .urlBtn {
+    .urlBtn {
         position: absolute;
         background-color: #003366; /* dark blue */
         color: #ffffff;
@@ -106,24 +106,24 @@
         padding: 0 4%;
       }
 
-      /* ============ PHONE — LANDSCAPE (default) ============ */
-      @media (orientation: landscape) and (min-width: 768px) {
-        body.landscape-mode .btn-videos {
-          left: 50%;
-          transform: translateX(-50%);
-          width: 90%;
-          top: 5%;
-          height: 15%;
-          font-size: 3vw;
-        }
-        body.landscape-mode .btn-games {
-          left: 50%;
-          transform: translateX(-50%);
-          width: 90%;
-          top: 22%;
-          height: 15%;
-          font-size: 3vw;
-        }
+      /* ============ PHONE — LANDSCAPE (default, no media query) ============ */
+      body.landscape-mode .btn-videos {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        top: 5%;
+        height: 15%;
+        font-size: 2vw;
+        padding: 0 2%;
+      }
+      body.landscape-mode .btn-games {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        top: 22%;
+        height: 15%;
+        font-size: 2vw;
+        padding: 0 2%;
       }
 
       /* ============ TABLET — PORTRAIT ============
@@ -145,24 +145,27 @@
       }
 
       /* ============ TABLET — LANDSCAPE ============
-     Triggers when the device's narrow side is >= 768px tall
-     (same physical short edge as portrait, so phones in
-     landscape — e.g. iPhone Pro Max at 926x428 — don't qualify). Tune freely. */
-      @media (min-height: 768px) {
+     Triggers based on width (not height) since Safari's
+     address bar/toolbar can shrink innerHeight on iPad,
+     causing min-height checks to fail unexpectedly. */
+      @media (orientation: landscape) and (min-width: 768px) {
         body.landscape-mode .btn-videos {
+          left: 50%;
+          transform: translateX(-50%);
           width: 90%;
           top: 5%;
           height: 13%;
-          font-size: 90vw;
+          font-size: 1.6vw;
         }
         body.landscape-mode .btn-games {
+          left: 50%;
+          transform: translateX(-50%);
           width: 90%;
           top: 22%;
           height: 13%;
-          font-size: 25vw;
+          font-size: 1.5vw;
         }
       }
-    </style>
   </head>
   <body>
     <div id="container">
