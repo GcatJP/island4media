@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
-    <title>Adventure Island 1</title>
+    <title>Adventure Island 4</title>
 
     <!-- Inter font (Latin). Japanese glyphs fall back automatically to the device's
      native CJK font (Hiragino Sans on iOS/Mac, Noto Sans CJK on Android, etc.) -->
@@ -28,7 +28,7 @@
       html,
       body {
         width: 100%;
-        background: #87cefa;
+        background: linear-gradient(to bottom, #30b0c7, #40c8e0);
         font-family:
           "Inter",
           -apple-system,
@@ -86,47 +86,81 @@
         border: 2px solid #ff0000; /* red border */
       }
 
-      /* ============ PORTRAIT layout ============
-     Both buttons stacked, full-ish width, in the white space
-     near the bottom of portrait.png. Edit freely. */
-      /* ============ PORTRAIT layout ============
-     Buttons stacked on top of each other in the white space
-     near the bottom of portrait.png. Edit freely. */
+      /* ============ PHONE — PORTRAIT (default) ============ */
       body.portrait-mode .btn-videos {
-        left: 5%;
+        left: 50%;
+        transform: translateX(-50%);
         width: 90%;
-        bottom: 19%;
-        height: 10%;
-        font-size: 4.1vw;
+        bottom: 85%;
+        height: 30%;
+        font-size: 6vw;
         padding: 0 4%;
       }
       body.portrait-mode .btn-games {
-        left: 5%;
+        left: 50%;
+        transform: translateX(-50%);
         width: 90%;
-        bottom: 5%;
-        height: 10%;
-        font-size: 4vw;
+        bottom: 46%;
+        height: 30%;
+        font-size: 6vw;
         padding: 0 4%;
       }
 
-      /* ============ LANDSCAPE layout ============
-     Buttons stacked on top of each other in the white space
-     of landscape.png. Edit freely. */
+      /* ============ PHONE — LANDSCAPE (default) ============ */
       body.landscape-mode .btn-videos {
-        left: 33%;
-        width: 65%;
-        top: 15%;
-        height: 13%;
-        font-size: 2vw;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        top: 5%;
+        height: 15%;
+        font-size: 2.2vw;
         padding: 0 2%;
       }
       body.landscape-mode .btn-games {
-        left: 33%;
-        width: 65%;
-        bottom: 57%;
-        height: 13%;
-        font-size: 1.9vw;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        top: 22%;
+        height: 15%;
+        font-size: 2.1vw;
         padding: 0 2%;
+      }
+
+      /* ============ TABLET — PORTRAIT ============
+     Triggers when the device's narrow side is >= 768px wide
+     (catches iPad mini/Air/Pro in portrait). Tune freely. */
+      @media (min-width: 768px) {
+        body.portrait-mode .btn-videos {
+          width: 70%;
+          bottom: 70%;
+          height: 23%;
+          font-size: 4.6vw;
+        }
+        body.portrait-mode .btn-games {
+          width: 70%;
+          bottom: 44%;
+          height: 23%;
+          font-size: 4.5vw;
+        }
+      }
+
+      /* ============ TABLET — LANDSCAPE ============
+     Triggers when the device's narrow side is >= 768px tall
+     (same physical short edge as portrait, so phones in
+     landscape — e.g. iPhone Pro Max at 926x428 — don't qualify). Tune freely. */
+      @media (min-height: 768px) {
+        body.landscape-mode .btn-videos {
+          width: 90%;
+          top: 5%;
+          height: 13%;
+          font-size: 3vw;
+        }
+        body.landscape-mode .btn-games {
+          width: 90%;
+          top: 22%;
+          height: 13%;
+          font-size: 3vw;
+        }
       }
     </style>
   </head>
@@ -137,16 +171,16 @@
 
         <a
           class="urlBtn btn-videos"
-          href="https://1videos.adventureislandesl.com"
+          href="https://4videos.adventureislandesl.com"
         >
-          Adventure Island 1 動画はこちらをクリック下さい🐠
+          🏔️ Adventure Island 4 動画はこちらをクリック下さい🏔️
         </a>
 
         <a
           class="urlBtn btn-games"
-          href="https://1games.adventureislandesl.com"
+          href="https://4games.adventureislandesl.com"
         >
-          Adventure Island 1 ゲームはこちらをクリック下さい🐠
+          🏔️ Adventure Island 4 ゲームはこちらをクリック下さい🏔️
         </a>
       </div>
     </div>
